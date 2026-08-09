@@ -1,0 +1,29 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Secrets — never commit
+.env
+
+# Call artefacts
+recordings/
+samples/*
+!samples/hello.wav
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Friends' phone numbers — never commit
+contacts.toml
+
+# macOS
+.DS_Store

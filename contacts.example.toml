@@ -1,0 +1,20 @@
+# Copy to contacts.toml and fill in. contacts.toml is gitignored — it holds
+# other people's phone numbers.
+#
+# Pick who to call with CONTACT=<key> in .env, or `place-call --contact <key>`.
+# `interest` is dropped into the prompt verbatim, so write it as you'd say it.
+
+[alex]
+name = "Alex"
+phone = "+33600000001"
+interest = "how the new job is going"
+
+[sam]
+name = "Sam"
+phone = "+33600000002"
+interest = "whether the move went smoothly"
+
+[jo]
+name = "Jo"
+phone = "+33600000003"
+interest = "if they're still training for the marathon"

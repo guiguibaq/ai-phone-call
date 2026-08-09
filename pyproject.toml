@@ -1,0 +1,41 @@
+[project]
+name = "aiphone"
+version = "0.1.0"
+description = "Research spike: can an AI hold a real phone conversation?"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "guiguibaq", email = "guillaume.baquiast@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.141.1",
+    "pydantic-settings>=2.15.0",
+    "python-dotenv>=1.2.2",
+    "python-multipart>=0.0.32",
+    "twilio>=9.10.9",
+    "uvicorn[standard]>=0.52.1",
+    "websockets>=17.0.1",
+]
+
+[project.scripts]
+call = "aiphone.oneshot:main"
+serve = "aiphone.server:main"
+place-call = "aiphone.place_call:main"
+hangup = "aiphone.hangup:main"
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
