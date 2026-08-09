@@ -1,6 +1,6 @@
 # ai-phone-call
 
-<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuZGP4wuyDwVqFJBqahhzafFTjlMrhxzWavVUTdE4NqhXVpQQlMyATJne_&s=10" alt="Nestor answering the telephone" width="320">
+<img src="https://i0.wp.com/tintinomania.com/wp-content/uploads/2017/12/nestor-t%C3%A9l%C3%A9phone.jpg?w=468&ssl=1" alt="Nestor answering the telephone" width="360">
 
 A research spike: can an AI hold a real phone conversation, and how does it feel
 on the other end? Twilio places the call, the OpenAI Realtime API supplies the
