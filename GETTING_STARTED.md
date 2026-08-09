@@ -28,7 +28,7 @@ Roughly an hour to get there, most of it waiting on Twilio. Read
 Requires Python 3.13+ and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone <this repo> && cd ai-phone-call
+git clone https://github.com/guiguibaq/nestor.git && cd nestor
 uv sync
 cp .env.example .env
 cp contacts.example.toml contacts.toml

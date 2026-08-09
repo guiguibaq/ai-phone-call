@@ -1,4 +1,4 @@
-# ai-phone-call
+# Nestor — the AI in the phone
 
 <img src="https://i0.wp.com/tintinomania.com/wp-content/uploads/2017/12/nestor-t%C3%A9l%C3%A9phone.jpg?w=468&ssl=1" alt="Nestor answering the telephone" width="360">
 
