@@ -140,20 +140,24 @@ class Orchestrator:
         raise RuntimeError(f"server not healthy within {HEALTH_TIMEOUT}s")
 
     def check_public_reachable(self, grace: float = PROPAGATION_GRACE) -> bool:
-        """Best-effort check that the tunnel is live before we dial.
+        """Verify the tunnel actually reaches this server before we dial.
 
-        A freshly-minted trycloudflare name needs a few seconds to propagate,
-        so we pause before the first lookup: querying immediately returns
-        NXDOMAIN, which macOS then caches as a *negative* result for far longer
-        than propagation itself takes, turning a 4-second wait into a minute of
-        phantom failures.
+        Two failures look different and deserve different treatment:
 
-        Deliberately non-fatal. Twilio resolves names with its own resolver, so
-        a local miss says nothing about whether the call will work — this warns,
-        it does not block.
+        * An HTTP error from Cloudflare (502 in particular) is conclusive — the
+          edge is up but the tunnel is not carrying traffic to us, usually
+          because a long-running quick tunnel has dropped its connection.
+          Dialling into that wastes a call and reports nothing useful, so it is
+          fatal.
+        * A DNS or connection failure is not conclusive. A freshly-minted
+          hostname needs seconds to propagate, and querying too early returns
+          NXDOMAIN which macOS then caches as a negative result for far longer.
+          Twilio resolves independently of this machine, so that only warns.
         """
         if grace:
             time.sleep(grace)
+
+        last_http_error = None
         for attempt in range(2):
             try:
                 with urllib.request.urlopen(
@@ -162,9 +166,20 @@ class Orchestrator:
                     if json.load(response).get("ok"):
                         print("  tunnel reachable")
                         return True
+            except urllib.error.HTTPError as exc:
+                last_http_error = exc.code
             except (urllib.error.URLError, OSError, json.JSONDecodeError):
-                if attempt == 0:
-                    time.sleep(grace or 1.0)
+                pass
+            if attempt == 0:
+                time.sleep(grace or 1.5)
+
+        if last_http_error:
+            raise RuntimeError(
+                f"{self.public_url}/health returned HTTP {last_http_error}.\n"
+                "The tunnel is up at Cloudflare but not reaching this server — "
+                "quick tunnels drop after a while. Restart cloudflared, put the "
+                "new URL in PUBLIC_BASE_URL, and try again (or use --tunnel)."
+            )
         print(
             "  note: could not reach the tunnel from here yet. Local DNS may "
             "just be caching; Twilio resolves independently, so dialling anyway."
