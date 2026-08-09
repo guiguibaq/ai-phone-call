@@ -29,7 +29,8 @@ are. The author isn't responsible for how you use this.
 ```bash
 uv sync
 cp .env.example .env                    # then fill it in
-cp contacts.example.toml contacts.toml  # who to call
+cp contacts.example.toml contacts.toml
+cp prompts.toml.example prompts.toml  # who to call
 uv run pytest                           # no network, no accounts needed
 ```
 

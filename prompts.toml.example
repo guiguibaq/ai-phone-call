@@ -1,4 +1,9 @@
-# The prompt library. Pick one with PROMPT=<key> in .env.
+# The prompt library. Copy to prompts.toml and edit.
+#
+# prompts.toml is gitignored: real prompts name real people and real plans.
+# This example file is the committed template.
+#
+# Pick one per call: `uv run call --prompt <key> --contact <key> --dry-run`.
 #
 # [shared].template wraps every prompt; each [prompts.<key>] supplies only the
 # agenda that goes in its {agenda} slot. Keeping the common part in one place

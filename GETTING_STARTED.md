@@ -32,6 +32,7 @@ git clone <this repo> && cd ai-phone-call
 uv sync
 cp .env.example .env
 cp contacts.example.toml contacts.toml
+cp prompts.toml.example prompts.toml
 brew install cloudflared
 uv run pytest                     # 46 tests, no network, no accounts
 ```
@@ -133,10 +134,15 @@ interest = "how the new job is going"
 
 `interest` is dropped into the prompt verbatim, so write it as you'd say it.
 
-**`prompts.toml`** — `[shared].template` is the wrapper (persona, pacing rules,
-narrowband advice) with an `{agenda}` slot; each `[prompts.<key>]` supplies only
-that scenario's numbered steps. Editing the wrapper changes every scenario at
-once, which is the point.
+**`prompts.toml`** — gitignored, like `contacts.toml`, because real call scripts
+name real people and real plans. `prompts.toml.example` is the committed
+template.
+
+`[shared].template` is the wrapper (persona, pacing rules, narrowband advice)
+with an `{agenda}` slot; each `[prompts.<key>]` supplies only that scenario's
+numbered steps. Editing the wrapper changes every scenario at once, which is the
+point. A scenario needing its own persona — a different language, say — sets
+`standalone = true` and replaces the wrapper entirely.
 
 The three shipped prompts are *examples* built around one errand (arranging
 dinner). Rewrite the agendas for your own research question. Placeholders:

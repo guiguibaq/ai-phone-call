@@ -4,7 +4,7 @@ import pytest
 
 from aiphone.prompts import available, load_prompt
 
-REAL_PROMPTS = "prompts.toml"
+REAL_PROMPTS = "prompts.toml.example"
 
 LIBRARY = """\
 [shared]
@@ -104,7 +104,7 @@ def test_unknown_placeholder_is_caught_before_the_call(library):
 
 @pytest.mark.parametrize("name", available(REAL_PROMPTS))
 def test_shipped_prompts_render(name):
-    """Every prompt in prompts.toml must render — a broken one fails mid-call."""
+    """Every shipped prompt must render — a broken one fails mid-call."""
     prompt = load_prompt(name, REAL_PROMPTS)
     rendered = prompt.render(
         owner="Robin", assistant="Alex", friend="Alex", interest="the choir"
